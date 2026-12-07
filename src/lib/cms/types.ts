@@ -19,8 +19,11 @@ export interface AuthorInfo {
   name: string;
   roleSubtitle?: string;
   avatarUrl?: string;
+  showGithub?: boolean;
   github?: string;
+  showLinkedin?: boolean;
   linkedin?: string;
+  showX?: boolean;
   x?: string;
 }
 
@@ -172,10 +175,15 @@ export interface AnimationTitleSettings {
 }
 
 export interface SocialLinksSettings {
+  enabled?: boolean;
   heading?: string;
+  showGithub?: boolean;
   github?: string;
+  showLinkedin?: boolean;
   linkedin?: string;
+  showX?: boolean;
   x?: string;
+  showEmail?: boolean;
   email?: string;
   emailSubject?: string;
 }

@@ -19,10 +19,17 @@ import type {
 const DEFAULT_AUTHOR: AuthorInfo = {
   name: "Tausif Alam",
   roleSubtitle: "Software Engineer • Scalable backend systems, Node.js & PostgreSQL",
+  showGithub: true,
   github: "https://github.com/buildwithtausif",
+  showLinkedin: true,
   linkedin: "https://www.linkedin.com/in/buildwithtausif/",
+  showX: true,
   x: "https://x.com/csxtausif",
 };
+
+function parseToggle(value: unknown, fallback = true): boolean {
+  return typeof value === "boolean" ? value : fallback;
+}
 
 function computeReadingTime(rawWordCount: unknown, override: unknown): number {
   if (typeof override === "number" && override > 0) return Math.ceil(override);
@@ -57,8 +64,11 @@ function mapAuthor(raw: any): AuthorInfo {
     name: raw.name || DEFAULT_AUTHOR.name,
     roleSubtitle: raw.roleSubtitle || DEFAULT_AUTHOR.roleSubtitle,
     avatarUrl: raw.avatar ? buildSanityImageUrl(raw.avatar, { width: 96, height: 96, fit: "crop" }) : undefined,
+    showGithub: parseToggle(raw.showGithub, true),
     github: raw.github || DEFAULT_AUTHOR.github,
+    showLinkedin: parseToggle(raw.showLinkedin, true),
     linkedin: raw.linkedin || DEFAULT_AUTHOR.linkedin,
+    showX: parseToggle(raw.showX, true),
     x: raw.x || DEFAULT_AUTHOR.x,
   };
 }
@@ -185,8 +195,11 @@ export async function getBlogBySlug(slug: string): Promise<BlogPostDetail | null
       name,
       roleSubtitle,
       avatar,
+      showGithub,
       github,
+      showLinkedin,
       linkedin,
+      showX,
       x
     },
     body,
@@ -371,10 +384,15 @@ function normalizeEffect(effect: unknown, fallback: TransitionEffect = "scramble
 function mapSocials(raw: any): SocialLinksSettings | undefined {
   if (!raw || typeof raw !== "object") return undefined;
   return {
+    enabled: parseToggle(raw.enabled, true),
     heading: raw.heading || undefined,
+    showGithub: parseToggle(raw.showGithub, true),
     github: raw.github || undefined,
+    showLinkedin: parseToggle(raw.showLinkedin, true),
     linkedin: raw.linkedin || undefined,
+    showX: parseToggle(raw.showX, true),
     x: raw.x || undefined,
+    showEmail: parseToggle(raw.showEmail, true),
     email: raw.email || undefined,
     emailSubject: raw.emailSubject || undefined,
   };

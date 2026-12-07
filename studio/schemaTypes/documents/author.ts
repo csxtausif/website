@@ -4,6 +4,9 @@ export const author = defineType({
   name: "author",
   title: "Author",
   type: "document",
+  fieldsets: [
+    { name: "socials", title: "Social Links", options: { collapsible: true, collapsed: false } },
+  ],
   fields: [
     defineField({
       name: "name",
@@ -30,8 +33,29 @@ export const author = defineType({
       type: "image",
       options: { hotspot: true },
     }),
-    defineField({ name: "github", title: "GitHub URL", type: "url" }),
-    defineField({ name: "linkedin", title: "LinkedIn URL", type: "url" }),
-    defineField({ name: "x", title: "X / Twitter URL", type: "url" }),
+    defineField({
+      name: "showGithub",
+      title: "Show GitHub Icon",
+      type: "boolean",
+      initialValue: true,
+      fieldset: "socials",
+    }),
+    defineField({ name: "github", title: "GitHub URL", type: "url", fieldset: "socials" }),
+    defineField({
+      name: "showLinkedin",
+      title: "Show LinkedIn Icon",
+      type: "boolean",
+      initialValue: true,
+      fieldset: "socials",
+    }),
+    defineField({ name: "linkedin", title: "LinkedIn URL", type: "url", fieldset: "socials" }),
+    defineField({
+      name: "showX",
+      title: "Show X / Twitter Icon",
+      type: "boolean",
+      initialValue: true,
+      fieldset: "socials",
+    }),
+    defineField({ name: "x", title: "X / Twitter URL", type: "url", fieldset: "socials" }),
   ],
 });

@@ -9,16 +9,22 @@ import { getSocialLinks } from "@lib/cms/queries";
 const cmsSocials = await getSocialLinks();
 
 const DEFAULT_SOCIALS = {
+  enabled: true,
   heading: "Connect:-",
+  showGithub: true,
   github: "https://github.com/csxtausif",
+  showLinkedin: true,
   linkedin: "https://www.linkedin.com/in/buildwithtausif/",
+  showX: true,
   x: "https://x.com/csxtausif",
+  showEmail: true,
   email: "connect.tausifalam@outlook.com",
   emailSubject: "[FromWebsite]:[Please add your subject here]",
 };
 
 const socials = cmsSocials ?? DEFAULT_SOCIALS;
 const heading = socials.heading || DEFAULT_SOCIALS.heading;
+const isSectionEnabled = socials.enabled ?? true;
 
 function buildMailtoHref(email?: string, subject?: string): string | undefined {
   if (!email) return undefined;
@@ -29,42 +35,54 @@ function buildMailtoHref(email?: string, subject?: string): string | undefined {
   return subj ? `mailto:${trimmed}?subject=${encodeURIComponent(subj)}` : `mailto:${trimmed}`;
 }
 
-const emailHref = buildMailtoHref(
-  socials.email,
-  socials.emailSubject ?? DEFAULT_SOCIALS.emailSubject
-);
+const githubHref = (socials.showGithub ?? true) ? socials.github : undefined;
+const linkedinHref = (socials.showLinkedin ?? true) ? socials.linkedin : undefined;
+const xHref = (socials.showX ?? true) ? socials.x : undefined;
+const emailHref = (socials.showEmail ?? true)
+  ? buildMailtoHref(
+      socials.email,
+      socials.emailSubject ?? DEFAULT_SOCIALS.emailSubject
+    )
+  : undefined;
+
+const hasVisibleSocials =
+  isSectionEnabled && Boolean(githubHref || linkedinHref || xHref || emailHref);
 ---
 
-<h1 class="text-lg mt-5 text-lime-400 text-center press-start-2p-regular">
-  {heading}
-</h1>
-<ul class="flex gap-5 mt-5 justify-center items-center">
-  {socials.github && (
-    <li>
-      <a href={socials.github} target="_blank" rel="noopener noreferrer">
-        <Image src={github} alt="Github" width="24" height="24" />
-      </a>
-    </li>
-  )}
-  {socials.linkedin && (
-    <li>
-      <a href={socials.linkedin} target="_blank" rel="noopener noreferrer">
-        <Image src={linkedin} alt="Linkedin" width="24" height="24" />
-      </a>
-    </li>
-  )}
-  {socials.x && (
-    <li>
-      <a href={socials.x} target="_blank" rel="noopener noreferrer">
-        <Image src={twitter} alt="Twitter" width="24" height="24" />
-      </a>
-    </li>
-  )}
-  {emailHref && (
-    <li>
-      <a href={emailHref}>
-        <Image src={mail} alt="Email" width="24" height="24" />
-      </a>
-    </li>
-  )}
-</ul>
+{hasVisibleSocials && (
+  <>
+    <h1 class="text-lg mt-5 text-lime-400 text-center press-start-2p-regular">
+      {heading}
+    </h1>
+    <ul class="flex gap-5 mt-5 justify-center items-center">
+      {githubHref && (
+        <li>
+          <a href={githubHref} target="_blank" rel="noopener noreferrer">
+            <Image src={github} alt="Github" width="24" height="24" />
+          </a>
+        </li>
+      )}
+      {linkedinHref && (
+        <li>
+          <a href={linkedinHref} target="_blank" rel="noopener noreferrer">
+            <Image src={linkedin} alt="Linkedin" width="24" height="24" />
+          </a>
+        </li>
+      )}
+      {xHref && (
+        <li>
+          <a href={xHref} target="_blank" rel="noopener noreferrer">
+            <Image src={twitter} alt="Twitter" width="24" height="24" />
+          </a>
+        </li>
+      )}
+      {emailHref && (
+        <li>
+          <a href={emailHref}>
+            <Image src={mail} alt="Email" width="24" height="24" />
+          </a>
+        </li>
+      )}
+    </ul>
+  </>
+)}

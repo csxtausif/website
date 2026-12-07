@@ -16,9 +16,10 @@ interface Props {
 const { currentTitle, type = "blog", author } = Astro.props;
 const authorName = author?.name || "Tausif Alam";
 const authorRole = author?.roleSubtitle || "Software Engineer • Scalable backend systems, Node.js & PostgreSQL";
-const githubUrl = author?.github || "https://github.com/buildwithtausif";
-const linkedinUrl = author?.linkedin || "https://www.linkedin.com/in/buildwithtausif/";
-const xUrl = author?.x || "https://x.com/csxtausif";
+const githubUrl = (author?.showGithub ?? true) ? (author?.github || "https://github.com/buildwithtausif") : undefined;
+const linkedinUrl = (author?.showLinkedin ?? true) ? (author?.linkedin || "https://www.linkedin.com/in/buildwithtausif/") : undefined;
+const xUrl = (author?.showX ?? true) ? (author?.x || "https://x.com/csxtausif") : undefined;
+const hasAuthorSocials = Boolean(githubUrl || linkedinUrl || xUrl);
 ---
 
 <div class="article-footer mt-10 pt-6 border-t border-zinc-800/80 font-sans">
@@ -92,35 +93,43 @@ const xUrl = author?.x || "https://x.com/csxtausif";
       </div>
 
       <!-- Social Links -->
-      <div class="flex items-center gap-3 shrink-0 self-end sm:self-center">
-        <a
-          href={githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-zinc-400 hover:text-white transition-colors p-1"
-          title="GitHub"
-        >
-          <Image src={github} alt="GitHub" width={16} height={16} />
-        </a>
-        <a
-          href={linkedinUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-zinc-400 hover:text-white transition-colors p-1"
-          title="LinkedIn"
-        >
-          <Image src={linkedin} alt="LinkedIn" width={16} height={16} />
-        </a>
-        <a
-          href={xUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-zinc-400 hover:text-white transition-colors p-1"
-          title="Twitter / X"
-        >
-          <Image src={twitter} alt="Twitter" width={16} height={16} />
-        </a>
-      </div>
+      {hasAuthorSocials && (
+        <div class="flex items-center gap-3 shrink-0 self-end sm:self-center">
+          {githubUrl && (
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-zinc-400 hover:text-white transition-colors p-1"
+              title="GitHub"
+            >
+              <Image src={github} alt="GitHub" width={16} height={16} />
+            </a>
+          )}
+          {linkedinUrl && (
+            <a
+              href={linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-zinc-400 hover:text-white transition-colors p-1"
+              title="LinkedIn"
+            >
+              <Image src={linkedin} alt="LinkedIn" width={16} height={16} />
+            </a>
+          )}
+          {xUrl && (
+            <a
+              href={xUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-zinc-400 hover:text-white transition-colors p-1"
+              title="Twitter / X"
+            >
+              <Image src={twitter} alt="Twitter" width={16} height={16} />
+            </a>
+          )}
+        </div>
+      )}
     </div>
   </div>
 </div>

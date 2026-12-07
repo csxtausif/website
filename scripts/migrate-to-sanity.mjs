@@ -109,8 +109,11 @@ async function run() {
     slug: { _type: "slug", current: "tausif-alam" },
     roleSubtitle: "Software Engineer • Scalable backend systems, Node.js & PostgreSQL",
     ...(avatarImg ? { avatar: avatarImg } : {}),
+    showGithub: true,
     github: "https://github.com/buildwithtausif",
+    showLinkedin: true,
     linkedin: "https://www.linkedin.com/in/buildwithtausif/",
+    showX: true,
     x: "https://x.com/csxtausif",
   });
 
